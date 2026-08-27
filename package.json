@@ -1,0 +1,35 @@
+{
+  "name": "cinema-agent-tool",
+  "version": "1.0.0",
+  "description": "Multi-agent collaborative cinema creation tool built with Node.js and Express",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js tests/**/*.test.js",
+    "example": "node examples/sample-workflow.js"
+  },
+  "keywords": [
+    "multi-agent",
+    "cinema",
+    "screenplay",
+    "film-production",
+    "express",
+    "nodejs",
+    "storyboarding",
+    "cinematography"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0"
+  },
+  "directories": {
+    "example": "examples",
+    "test": "tests"
+  },
+  "devDependencies": {}
+}

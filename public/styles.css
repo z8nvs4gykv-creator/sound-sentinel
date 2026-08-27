@@ -1,0 +1,1386 @@
+/* ==========================================================================
+   CINEMA STUDIO PRO — iOS STANDARD DESIGN SYSTEM & FROSTED GLASSMORPHISM
+   Light Mode Theme with Ambient Mesh-Gradient & SF Pro Typography
+   ========================================================================== */
+
+:root {
+  /* Core Apple Studio Light Palette */
+  --bg-base: #f5f7fb;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #94a3b8;
+  --text-quaternary: #cbd5e1;
+
+  /* Frosted Glassmorphism Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.45);
+  --glass-bg-solid: rgba(255, 255, 255, 0.9);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --glass-border-subtle: rgba(226, 232, 240, 0.65);
+  --glass-border-focused: rgba(99, 102, 241, 0.45);
+  --glass-blur: blur(30px) saturate(190%);
+  --glass-blur-deep: blur(40px) saturate(200%);
+
+  /* Apple Layered Shadows */
+  --shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 6px 18px -3px rgba(15, 23, 42, 0.05), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 12px 32px -4px rgba(15, 23, 42, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-glow-indigo: 0 10px 25px -3px rgba(99, 102, 241, 0.25);
+  --shadow-glow-emerald: 0 10px 25px -3px rgba(16, 185, 129, 0.22);
+  --shadow-glow-amber: 0 10px 25px -3px rgba(245, 158, 11, 0.22);
+  --shadow-glow-rose: 0 10px 25px -3px rgba(244, 63, 94, 0.22);
+
+  /* iOS Vibrant Accents */
+  --ios-blue: #007aff;
+  --ios-indigo: #5856d6;
+  --ios-purple: #af52de;
+  --ios-pink: #ff2d55;
+  --ios-teal: #30b0c7;
+  --ios-mint: #00c7be;
+  --ios-green: #34c759;
+  --ios-emerald: #10b981;
+  --ios-yellow: #ffcc00;
+  --ios-orange: #ff9500;
+  --ios-amber: #f59e0b;
+  --ios-red: #ff3b30;
+  --ios-coral: #f43f5e;
+
+  /* Typography */
+  --font-sf: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro", -system-ui, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --font-serif: "New York", "Cinzel", Georgia, serif;
+
+  /* Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 180ms;
+  --duration-normal: 280ms;
+  --duration-slow: 450ms;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sf);
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   AMBIENT MESH GRADIENT BACKDROP (Peach, Lavender, Mint)
+   ========================================================================== */
+
+.ambient-mesh-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.68;
+  mix-blend-mode: multiply;
+  will-change: transform;
+}
+
+/* Warm Peach Blob */
+.mesh-blob.blob-peach {
+  top: -12%;
+  left: -8%;
+  width: 58vw;
+  height: 58vw;
+  max-width: 800px;
+  max-height: 800px;
+  background: radial-gradient(circle, #fed7aa 0%, #fdba74 45%, #ffedd5 85%);
+  animation: meshFloatPeach 24s ease-in-out infinite alternate;
+}
+
+/* Dreamy Lavender Blob */
+.mesh-blob.blob-lavender {
+  top: -8%;
+  right: -10%;
+  width: 62vw;
+  height: 62vw;
+  max-width: 850px;
+  max-height: 850px;
+  background: radial-gradient(circle, #e0e7ff 0%, #c4b5fd 40%, #ddd6fe 80%);
+  animation: meshFloatLavender 28s ease-in-out infinite alternate;
+}
+
+/* Crisp Mint Blob */
+.mesh-blob.blob-mint {
+  bottom: -15%;
+  left: 20%;
+  width: 65vw;
+  height: 65vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(circle, #a7f3d0 0%, #6ee7b7 40%, #d1fae5 80%);
+  animation: meshFloatMint 26s ease-in-out infinite alternate;
+}
+
+/* Soft Rose / Sunset Accent Blob */
+.mesh-blob.blob-rose {
+  bottom: 10%;
+  right: -5%;
+  width: 48vw;
+  height: 48vw;
+  max-width: 650px;
+  max-height: 650px;
+  background: radial-gradient(circle, #fecdd3 0%, #fed7aa 45%, #fdf2f8 85%);
+  animation: meshFloatRose 30s ease-in-out infinite alternate;
+}
+
+@keyframes meshFloatPeach {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(60px, 45px) scale(1.08); }
+  100% { transform: translate(30px, 90px) scale(0.95); }
+}
+
+@keyframes meshFloatLavender {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-70px, 50px) scale(1.12); }
+  100% { transform: translate(-40px, 100px) scale(0.92); }
+}
+
+@keyframes meshFloatMint {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(50px, -60px) scale(1.06); }
+  100% { transform: translate(-50px, -30px) scale(1.14); }
+}
+
+@keyframes meshFloatRose {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-60px, -50px) scale(1.09); }
+  100% { transform: translate(40px, -80px) scale(0.96); }
+}
+
+/* ==========================================================================
+   APP CONTAINER & GRID LAYOUT
+   ========================================================================== */
+
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 24px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .app-wrapper {
+    padding: 16px 16px 36px;
+    gap: 16px;
+  }
+}
+
+/* ==========================================================================
+   APPLE STUDIO TOP NAVIGATION BAR
+   ========================================================================== */
+
+.studio-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  position: sticky;
+  top: 16px;
+  z-index: 100;
+  transition: all var(--duration-normal) var(--ease-apple);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 8px 16px -2px rgba(99, 102, 241, 0.35);
+  font-size: 1.35rem;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-apple);
+}
+
+.brand-icon-box:hover {
+  transform: scale(1.05) rotate(-2deg);
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-title .pro-tag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 450;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   COLOR-CODED iOS CAPSULE BADGES
+   ========================================================================== */
+
+.capsule-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid transparent;
+  transition: all var(--duration-fast) var(--ease-apple);
+}
+
+/* System State Capsule */
+.capsule-badge.system-online {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.capsule-badge.system-busy {
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+.capsule-badge.system-offline {
+  background: rgba(239, 68, 68, 0.12);
+  color: #b91c1c;
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+/* Crew Count Capsule */
+.capsule-badge.crew-tag {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Risk Score Badges */
+.capsule-badge.risk-low {
+  background: rgba(16, 185, 129, 0.12);
+  color: #065f46;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.capsule-badge.risk-moderate {
+  background: rgba(245, 158, 11, 0.14);
+  color: #92400e;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.capsule-badge.risk-high {
+  background: rgba(244, 63, 94, 0.14);
+  color: #9f1239;
+  border-color: rgba(244, 63, 94, 0.35);
+}
+
+/* Verdict Badges */
+.capsule-badge.verdict-cleared {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.18));
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+.capsule-badge.verdict-review {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.18));
+  color: #b45309;
+  border-color: rgba(245, 158, 11, 0.35);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.1);
+}
+
+.capsule-badge.verdict-continuity {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(79, 70, 229, 0.18));
+  color: #4338ca;
+  border-color: rgba(99, 102, 241, 0.32);
+}
+
+.capsule-badge.verdict-telemetry {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(8, 145, 178, 0.18));
+  color: #0e7490;
+  border-color: rgba(6, 182, 212, 0.32);
+}
+
+.capsule-badge.meta-tag {
+  background: rgba(241, 245, 249, 0.85);
+  color: var(--text-secondary);
+  border-color: rgba(203, 213, 225, 0.6);
+  font-size: 0.72rem;
+  padding: 4px 10px;
+}
+
+/* Pulsing Status Dot */
+.status-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ios-emerald);
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: applePulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.status-pulse-dot.busy {
+  background-color: var(--ios-indigo);
+  box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+}
+
+@keyframes applePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ==========================================================================
+   STUDIO MAIN WORKSPACE GRID
+   ========================================================================== */
+
+.studio-grid-layout {
+  display: grid;
+  grid-template-columns: 440px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .studio-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   FROSTED GLASS PANEL CARDS
+   ========================================================================== */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: box-shadow var(--duration-normal) var(--ease-apple), transform var(--duration-normal) var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  pointer-events: none;
+}
+
+.panel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-number-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  color: #4338ca;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panel-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.panel-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   CINEMA TREATMENT SETUP FORM (iOS Controls)
+   ========================================================================== */
+
+.treatment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Quick Story Preset Chips */
+.presets-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.presets-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.preset-chips-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.preset-chips-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.preset-chip {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--glass-border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-apple);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preset-chip:hover {
+  background: #ffffff;
+  color: #4f46e5;
+  border-color: rgba(99, 102, 241, 0.35);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.preset-chip.active {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Form Controls */
+.ios-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ios-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .ios-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ios-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: -0.01em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ios-input, .ios-select, .ios-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  outline: none;
+  transition: all var(--duration-fast) var(--ease-apple);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.ios-input:focus, .ios-select:focus, .ios-textarea:focus {
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.ios-textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+
+/* Apple iOS Buttons */
+.ios-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  border: none;
+  transition: all var(--duration-fast) var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+}
+
+.ios-btn:active {
+  transform: scale(0.975);
+}
+
+.ios-btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-glow-indigo);
+}
+
+.ios-btn-primary:hover {
+  opacity: 0.95;
+  box-shadow: 0 12px 28px -4px rgba(99, 102, 241, 0.45);
+}
+
+.ios-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ios-btn-secondary {
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-primary);
+  border: 1px solid var(--glass-border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.ios-btn-secondary:hover {
+  background: #ffffff;
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   4-AGENT CREW ROSTER CARDS
+   ========================================================================== */
+
+.agent-crew-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.agent-card-ios {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-fast) var(--ease-apple);
+}
+
+.agent-card-ios:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(99, 102, 241, 0.25);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.agent-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-avatar-ios {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.agent-avatar-ios.extraction { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #b45309; }
+.agent-avatar-ios.legal { background: linear-gradient(135deg, #fee2e2, #fecaca); color: #b91c1c; }
+.agent-avatar-ios.continuity { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); color: #4338ca; }
+.agent-avatar-ios.telemetry { background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #15803d; }
+
+.agent-meta-ios h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.agent-meta-ios p {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.agent-status-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(241, 245, 249, 0.9);
+  color: var(--text-secondary);
+}
+
+.agent-status-tag.active {
+  background: rgba(99, 102, 241, 0.15);
+  color: #4f46e5;
+  animation: pulseTag 1.5s infinite;
+}
+
+@keyframes pulseTag {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ==========================================================================
+   CUSTOM CINEMATIC STEP-LOADER FOR 4-AGENT PIPELINE
+   ========================================================================== */
+
+.pipeline-stepper-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stepper-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stepper-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stepper-progress-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+/* 4 Step Pipeline Track */
+.pipeline-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .pipeline-track {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.pipeline-step-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--glass-border-subtle);
+  transition: all var(--duration-normal) var(--ease-apple);
+}
+
+.pipeline-step-item.pending {
+  opacity: 0.65;
+}
+
+.pipeline-step-item.active {
+  opacity: 1;
+  background: #ffffff;
+  border-color: #6366f1;
+  box-shadow: 0 8px 24px -4px rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+}
+
+.pipeline-step-item.completed {
+  opacity: 1;
+  background: rgba(240, 253, 244, 0.8);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.step-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step-node-icon-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(241, 245, 249, 0.9);
+  color: var(--text-tertiary);
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  transition: all var(--duration-fast) var(--ease-apple);
+}
+
+.pipeline-step-item.active .step-node-icon-circle {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+}
+
+.pipeline-step-item.completed .step-node-icon-circle {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+/* Step Spinner Animation */
+.step-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.step-content-box h5 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.step-content-box p {
+  font-size: 0.7rem;
+  color: var(--text-tertiary);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.step-badge-row {
+  margin-top: 4px;
+}
+
+/* Overall Step Loader Progress Bar */
+.stepper-progress-bar-container {
+  width: 100%;
+  height: 6px;
+  background: rgba(226, 232, 240, 0.8);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.stepper-progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6366f1 0%, #a855f7 50%, #10b981 100%);
+  border-radius: var(--radius-pill);
+  transition: width 0.5s var(--ease-apple);
+}
+
+/* ==========================================================================
+   iOS SEGMENTED TAB CONTROL BAR
+   ========================================================================== */
+
+.ios-segmented-tabs {
+  display: flex;
+  background: rgba(241, 245, 249, 0.8);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border-subtle);
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ios-segmented-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ios-tab-button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-apple);
+}
+
+.ios-tab-button:hover {
+  color: var(--text-primary);
+}
+
+.ios-tab-button.active {
+  background: #ffffff;
+  color: #4f46e5;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+.tab-pane {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeInPane var(--duration-normal) var(--ease-apple);
+}
+
+.tab-pane.active {
+  display: flex;
+}
+
+@keyframes fadeInPane {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   TAB 1: LIVE AGENT STREAM & TERMINAL
+   ========================================================================== */
+
+.stream-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stream-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ios-terminal-stream {
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  min-height: 480px;
+  max-height: 580px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.log-entry-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  word-break: break-word;
+}
+
+.log-time-stamp {
+  color: #64748b;
+  font-size: 0.74rem;
+  flex-shrink: 0;
+}
+
+.log-badge-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.log-badge-tag.system { background: #334155; color: #94a3b8; }
+.log-badge-tag.extraction { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+.log-badge-tag.legal { background: rgba(244, 63, 94, 0.2); color: #fb7185; }
+.log-badge-tag.continuity { background: rgba(99, 102, 241, 0.2); color: #818cf8; }
+.log-badge-tag.telemetry { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.log-badge-tag.director { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+
+.log-body-text {
+  flex: 1;
+}
+
+/* ==========================================================================
+   TAB 2: LEGAL CLEARANCE & RISK AUDIT
+   ========================================================================== */
+
+.risk-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.risk-summary-stat-card {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--glass-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-summary-stat-card .stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.risk-summary-stat-card .stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.audit-scene-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: all var(--duration-fast) var(--ease-apple);
+}
+
+.audit-scene-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+.audit-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.audit-score-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.audit-notes-box {
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.audit-notes-box ul {
+  padding-left: 18px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   TAB 3: PRISTINE SCREENPLAY READER
+   ========================================================================== */
+
+.screenplay-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.screenplay-paper-view {
+  background: #ffffff;
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 40px 48px;
+  box-shadow: var(--shadow-lg);
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #1e293b;
+  white-space: pre-wrap;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .screenplay-paper-view {
+    padding: 24px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ==========================================================================
+   TAB 4: CINEMATOGRAPHY & VISUALS
+   ========================================================================== */
+
+.shots-deck-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 620px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cinematography-card {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shot-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ai-prompt-callout {
+  background: linear-gradient(135deg, rgba(238, 242, 255, 0.95), rgba(245, 243, 255, 0.95));
+  border: 1px solid rgba(199, 210, 254, 0.8);
+  border-left: 4px solid #6366f1;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #3730a3;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   TAB 5: SOUND SENTINEL & TELEMETRY
+   ========================================================================== */
+
+.telemetry-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .telemetry-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.visualizer-card {
+  background: linear-gradient(180deg, #0d0f12 0%, #10151b 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02), 0 18px 28px -16px rgba(2, 6, 23, 0.8);
+}
+
+.spectrum-canvas-ios {
+  width: 100%;
+  height: 180px;
+  background: #0d0f12;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.audio-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.audio-scene-card {
+  background: rgba(13, 15, 18, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.telemetry-audit-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 180px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: rgba(2, 6, 23, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.audit-log-entry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-left: 2px solid rgba(16, 185, 129, 0.7);
+  border-radius: 8px;
+  background: rgba(148, 163, 184, 0.06);
+  color: #dfe7ef;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.audit-log-entry.alert {
+  border-left-color: rgba(239, 68, 68, 0.9);
+  background: rgba(127, 29, 29, 0.22);
+}
+
+.audit-log-entry.warning {
+  border-left-color: rgba(245, 158, 11, 0.9);
+  background: rgba(146, 64, 14, 0.2);
+}
+
+.audit-log-entry.info {
+  border-left-color: rgba(59, 130, 246, 0.9);
+}
+
+.audit-log-time {
+  color: rgba(148, 163, 184, 0.9);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.audit-log-text {
+  flex: 1;
+  color: #e2e8f0;
+}
+
+/* ==========================================================================
+   EMPTY / PLACEHOLDER STATE
+   ========================================================================== */
+
+.empty-state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  gap: 14px;
+}
+
+.empty-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--glass-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.7rem;
+  box-shadow: var(--shadow-md);
+}
+
+.empty-state-box h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.empty-state-box p {
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  max-width: 360px;
+}
+
+/* Custom Scrollbar for Studio */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.4);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.6);
+}

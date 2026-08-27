@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Cinema Studio Pro — iOS Autonomous Multi-Agent Production Suite</title>
+  
+  <!-- Apple WebKit & PWA Metas -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#f8fafc" />
+
+  <!-- Google Fonts: SF Pro styled typography + JetBrains Mono & Courier Prime -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Ambient Multi-Colored Mesh Gradient Backdrop (Peach, Lavender, Mint) -->
+  <div class="ambient-mesh-background" aria-hidden="true">
+    <div class="mesh-blob blob-peach"></div>
+    <div class="mesh-blob blob-lavender"></div>
+    <div class="mesh-blob blob-mint"></div>
+    <div class="mesh-blob blob-rose"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Apple Studio Top Navigation Bar -->
+    <header class="studio-navbar">
+      <div class="brand-block">
+        <div class="brand-icon-box">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+            <line x1="7" y1="2" x2="7" y2="22"></line>
+            <line x1="17" y1="2" x2="17" y2="22"></line>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <line x1="2" y1="7" x2="7" y2="7"></line>
+            <line x1="2" y1="17" x2="7" y2="17"></line>
+            <line x1="17" y1="17" x2="22" y2="17"></line>
+            <line x1="17" y1="7" x2="22" y2="7"></line>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            CINEMA STUDIO PRO
+            <span class="pro-tag">v2.4 Studio</span>
+          </div>
+          <p class="brand-subtitle">Autonomous 4-Agent Cinema Pipeline & Sentinel Telemetry</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <span class="capsule-badge system-online" id="system-status">
+          <span class="status-pulse-dot"></span>
+          <span>Engine Ready</span>
+        </span>
+        <span class="capsule-badge crew-tag" id="agent-count">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>4 Active Agents</span>
+        </span>
+        <button id="btn-quick-export" class="ios-btn ios-btn-secondary" style="padding: 6px 14px; font-size: 0.78rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Export Fountain
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Main Workspace Grid -->
+    <main class="studio-grid-layout">
+      <!-- Left Column: Project Configuration & Agent Roster -->
+      <aside class="glass-panel config-panel">
+        <div class="panel-header-row">
+          <div class="panel-title-group">
+            <div class="step-number-badge">01</div>
+            <div>
+              <h2 class="panel-title">Film Treatment & Directive</h2>
+              <p class="panel-subtitle">Define story parameters for autonomous synthesis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Preset Selector Chips -->
+        <div class="presets-section">
+          <span class="presets-label">Studio Presets</span>
+          <div class="preset-chips-scroll">
+            <button type="button" class="preset-chip active" data-preset="cyberpunk">
+              ⚡ Aethelgard Memory Core
+            </button>
+            <button type="button" class="preset-chip" data-preset="neonoir">
+              🕵️ Neo-Tokyo Syndicate
+            </button>
+            <button type="button" class="preset-chip" data-preset="solargenesis">
+              🌌 Solar Genesis
+            </button>
+            <button type="button" class="preset-chip" data-preset="drama">
+              🎭 The Last Archivist
+            </button>
+          </div>
+        </div>
+
+        <form id="project-form" class="treatment-form">
+          <div class="ios-form-group">
+            <label for="title" class="ios-label">Project Title</label>
+            <input type="text" id="title" class="ios-input" value="Project Aethelgard: The Memory Core" required />
+          </div>
+
+          <div class="ios-form-row">
+            <div class="ios-form-group">
+              <label for="genre" class="ios-label">Cinematic Genre</label>
+              <select id="genre" class="ios-select">
+                <option value="Sci-Fi / Cyberpunk" selected>Sci-Fi / Cyberpunk</option>
+                <option value="Neo-Noir Thriller">Neo-Noir Thriller</option>
+                <option value="Psychological Drama">Psychological Drama</option>
+                <option value="Dark Fantasy Epic">Dark Fantasy Epic</option>
+                <option value="Dystopian Action">Dystopian Action</option>
+              </select>
+            </div>
+
+            <div class="ios-form-group">
+              <label for="workflowMode" class="ios-label">Orchestration Mode</label>
+              <select id="workflowMode" class="ios-select">
+                <option value="sequential" selected>Sequential Pipeline</option>
+                <option value="parallel">Parallel Enrichment</option>
+                <option value="iterative">Iterative Refinement</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ios-form-group">
+            <label for="logline" class="ios-label">Logline & Hook</label>
+            <textarea id="logline" class="ios-textarea" rows="2" required>An exiled memory archivist discovers a forbidden subroutine that begins altering historical timeline recordings in real time.</textarea>
+          </div>
+
+          <div class="ios-form-group">
+            <label for="premise" class="ios-label">Premise & Key Beats</label>
+            <textarea id="premise" class="ios-textarea" rows="3">In the subterranean archives of Neo-Varanasi, Kael races against automated overwatch drones to broadcast the true records before his own synthetic memory is overwritten.</textarea>
+          </div>
+
+          <button type="submit" id="btn-run" class="ios-btn ios-btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span class="btn-text">Launch Multi-Agent Pipeline</span>
+          </button>
+        </form>
+
+        <hr style="border: 0; height: 1px; background: var(--glass-border-subtle); margin: 4px 0;" />
+
+        <!-- 4-Agent Crew Roster -->
+        <div>
+          <div class="panel-header-row" style="margin-bottom: 12px;">
+            <div class="panel-title-group">
+              <div class="step-number-badge">02</div>
+              <div>
+                <h3 class="panel-title" style="font-size: 0.95rem;">Autonomous 4-Agent Engine</h3>
+                <p class="panel-subtitle">Dedicated specialist cognitive nodes</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="agent-crew-grid" id="agent-roster">
+            <!-- 1. Extraction Lead -->
+            <div class="agent-card-ios">
+              <div class="agent-card-left">
+                <div class="agent-avatar-ios extraction">✍️</div>
+                <div class="agent-meta-ios">
+                  <h4>Screenplay & Extraction</h4>
+                  <p>Narrative Screenwriter</p>
+                </div>
+              </div>
+              <span class="agent-status-tag" id="status-extraction">Idle</span>
+            </div>
+
+            <!-- 2. Legal Clearance -->
+            <div class="agent-card-ios">
+              <div class="agent-card-left">
+                <div class="agent-avatar-ios legal">🛡️</div>
+                <div class="agent-meta-ios">
+                  <h4>Legal Clearance & IP</h4>
+                  <p>Compliance Script Doctor</p>
+                </div>
+              </div>
+              <span class="agent-status-tag" id="status-legal">Idle</span>
+            </div>
+
+            <!-- 3. Continuity -->
+            <div class="agent-card-ios">
+              <div class="agent-card-left">
+                <div class="agent-avatar-ios continuity">🎥</div>
+                <div class="agent-meta-ios">
+                  <h4>Continuity & Optics</h4>
+                  <p>Director of Photography</p>
+                </div>
+              </div>
+              <span class="agent-status-tag" id="status-continuity">Idle</span>
+            </div>
+
+            <!-- 4. Telemetry -->
+            <div class="agent-card-ios">
+              <div class="agent-card-left">
+                <div class="agent-avatar-ios telemetry">🎵</div>
+                <div class="agent-meta-ios">
+                  <h4>Sound & Telemetry</h4>
+                  <p>Sound Sentinel Lead</p>
+                </div>
+              </div>
+              <span class="agent-status-tag" id="status-telemetry">Idle</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Studio Production Hub, Cinematic Stepper & Outputs -->
+      <section class="glass-panel studio-workspace">
+        
+        <!-- Custom Cinematic Step-Loader for 4-Agent Pipeline -->
+        <div class="pipeline-stepper-card" id="pipeline-stepper">
+          <div class="stepper-header">
+            <div class="stepper-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>4-Agent Autonomous Pipeline Execution</span>
+            </div>
+            <span class="stepper-progress-pill" id="stepper-progress-text">Standby (0%)</span>
+          </div>
+
+          <!-- Overall Progress Bar -->
+          <div class="stepper-progress-bar-container">
+            <div class="stepper-progress-bar-fill" id="stepper-progress-fill"></div>
+          </div>
+
+          <!-- 4 Steps Flow Track -->
+          <div class="pipeline-track">
+            <!-- Step 1: Extraction -->
+            <div class="pipeline-step-item pending" id="step-node-1">
+              <div class="step-node-header">
+                <div class="step-node-icon-circle" id="icon-step-1">1</div>
+                <span class="capsule-badge meta-tag" id="badge-step-1">Extraction</span>
+              </div>
+              <div class="step-content-box">
+                <h5>1. Extraction</h5>
+                <p id="desc-step-1">Scene breakdown & dialogue synthesis</p>
+              </div>
+            </div>
+
+            <!-- Step 2: Legal Clearance -->
+            <div class="pipeline-step-item pending" id="step-node-2">
+              <div class="step-node-header">
+                <div class="step-node-icon-circle" id="icon-step-2">2</div>
+                <span class="capsule-badge meta-tag" id="badge-step-2">Legal IP</span>
+              </div>
+              <div class="step-content-box">
+                <h5>2. Legal Clearance</h5>
+                <p id="desc-step-2">Risk audit & IP clearance evaluation</p>
+              </div>
+            </div>
+
+            <!-- Step 3: Continuity -->
+            <div class="pipeline-step-item pending" id="step-node-3">
+              <div class="step-node-header">
+                <div class="step-node-icon-circle" id="icon-step-3">3</div>
+                <span class="capsule-badge meta-tag" id="badge-step-3">Continuity</span>
+              </div>
+              <div class="step-content-box">
+                <h5>3. Continuity</h5>
+                <p id="desc-step-3">Visual motifs, lenses & lighting logic</p>
+              </div>
+            </div>
+
+            <!-- Step 4: Telemetry -->
+            <div class="pipeline-step-item pending" id="step-node-4">
+              <div class="step-node-header">
+                <div class="step-node-icon-circle" id="icon-step-4">4</div>
+                <span class="capsule-badge meta-tag" id="badge-step-4">Telemetry</span>
+              </div>
+              <div class="step-content-box">
+                <h5>4. Telemetry</h5>
+                <p id="desc-step-4">Acoustic diagnostics & cue design</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- iOS Segmented Tabs Bar -->
+        <nav class="ios-segmented-tabs" role="tablist">
+          <button class="ios-tab-button active" data-tab="live-feed" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            Pipeline & Stream
+          </button>
+          <button class="ios-tab-button" data-tab="legal-audit" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Legal Clearance & Risk
+          </button>
+          <button class="ios-tab-button" data-tab="screenplay" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Screenplay
+          </button>
+          <button class="ios-tab-button" data-tab="cinematography" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            Cinematography
+          </button>
+          <button class="ios-tab-button" data-tab="audio" role="tab">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13"></path>
+              <circle cx="6" cy="18" r="3"></circle>
+              <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            Sound Sentinel
+          </button>
+        </nav>
+
+        <!-- TAB 1: Live Agent Activity Stream & Telemetry -->
+        <div class="tab-pane active" id="tab-live-feed">
+          <div class="stream-card-container">
+            <div class="stream-toolbar">
+              <span class="capsule-badge meta-tag">Live Autonomous Agent Event Bus</span>
+              <div id="live-indicator" class="capsule-badge system-busy" style="display: none;">
+                <span class="status-pulse-dot busy"></span>
+                <span>STREAMING</span>
+              </div>
+            </div>
+            
+            <div class="ios-terminal-stream" id="terminal-feed">
+              <div class="log-entry-row">
+                <span class="log-time-stamp">[00:00:00]</span>
+                <span class="log-badge-tag system">SYSTEM</span>
+                <span class="log-body-text">Studio engine ready. Configure film treatment and click "Launch Multi-Agent Pipeline" to begin 4-stage synthesis.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Legal Clearance & Risk Audit -->
+        <div class="tab-pane" id="tab-legal-audit">
+          <div class="risk-summary-grid">
+            <div class="risk-summary-stat-card">
+              <span class="stat-label">Total Scenes Audited</span>
+              <span class="stat-value" id="stat-scenes-count">0</span>
+            </div>
+            <div class="risk-summary-stat-card">
+              <span class="stat-label">Clearance Verdict</span>
+              <span class="stat-value" id="stat-verdict-overall" style="color: #059669; font-size: 1.15rem;">Awaiting Run</span>
+            </div>
+            <div class="risk-summary-stat-card">
+              <span class="stat-label">Average Risk Index</span>
+              <span class="stat-value" id="stat-risk-avg" style="font-size: 1.25rem;">0.00 / 10</span>
+            </div>
+          </div>
+
+          <div class="cards-deck" id="critique-content">
+            <div class="empty-state-box">
+              <div class="empty-icon-circle">🛡️</div>
+              <h4>No Legal Clearance Data Yet</h4>
+              <p>Execute the multi-agent pipeline to generate comprehensive script doctor audits, copyright risk scores, and clearance verdicts.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Screenplay (Fountain Reader) -->
+        <div class="tab-pane" id="tab-screenplay">
+          <div class="screenplay-toolbar">
+            <span class="capsule-badge meta-tag">Fountain Screenplay Format</span>
+            <button id="btn-download-fountain" class="ios-btn ios-btn-secondary" style="padding: 7px 14px; font-size: 0.8rem;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export .fountain
+            </button>
+          </div>
+          <div class="screenplay-paper-view" id="screenplay-content">
+            <div class="empty-state-box">
+              <div class="empty-icon-circle">📜</div>
+              <h4>Screenplay Workspace Empty</h4>
+              <p>Scene slugs, dialogue blocks, and action descriptions will be drafted by the Screenwriter agent once the workflow is launched.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Cinematography & Lenses -->
+        <div class="tab-pane" id="tab-cinematography">
+          <div class="shots-deck-grid" id="shots-content">
+            <div class="empty-state-box">
+              <div class="empty-icon-circle">🎥</div>
+              <h4>Visual Shot Deck Empty</h4>
+              <p>Cinematographer shot lists, anamorphic lens choices, lighting palettes, and AI image prompts will populate here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Sound Sentinel & Telemetry -->
+        <div class="tab-pane" id="tab-audio">
+          <div class="telemetry-dashboard-grid">
+            <!-- Visualizer Card -->
+            <div class="visualizer-card">
+              <div class="panel-header-row">
+                <span class="panel-title" style="font-size: 0.95rem;">Acoustic Guard Visualizer</span>
+                <span class="capsule-badge risk-low" id="telemetry-db-badge">-80 dB</span>
+              </div>
+              
+              <canvas id="telemetrySpectrumCanvas" class="spectrum-canvas-ios"></canvas>
+              
+              <div class="ios-form-group">
+                <div class="ios-label">
+                  <span>Threshold Sensitivity</span>
+                  <span id="telemetryThresholdVal">-30 dB</span>
+                </div>
+                <input type="range" id="telemetrySlider" min="-60" max="-5" value="-30" style="accent-color: #6366f1;">
+              </div>
+
+              <div style="display: flex; gap: 8px;">
+                <button id="btn-toggle-mic" class="ios-btn ios-btn-secondary" style="flex: 1; font-size: 0.8rem; padding: 8px;">
+                  🎙️ Activate Onset Mic
+                </button>
+                <button id="btn-calibrate-floor" class="ios-btn ios-btn-secondary" style="flex: 1; font-size: 0.8rem; padding: 8px;" disabled>
+                  ⚡ Calibrate Floor
+                </button>
+              </div>
+            </div>
+
+            <div class="audio-side-stack">
+              <div class="audio-scene-card">
+                <div class="panel-header-row">
+                  <span class="panel-title" style="font-size: 0.95rem;">Live Event Audit Trail</span>
+                  <button id="btn-clear-audit" class="ios-btn ios-btn-secondary" style="padding: 5px 10px; font-size: 0.72rem;">Clear</button>
+                </div>
+                <div id="telemetryAuditLog" class="telemetry-audit-log" aria-live="polite">
+                  <div class="audit-log-entry info">
+                    <span class="audit-log-time">[00:00:00]</span>
+                    <span class="audit-log-text">Module ready. Awaiting sensor activation.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="audio-content" style="display: flex; flex-direction: column; gap: 12px; max-height: 320px; overflow-y: auto;">
+                <div class="empty-state-box">
+                  <div class="empty-icon-circle">🎵</div>
+                  <h4>Sonic Blueprints Empty</h4>
+                  <p>Acoustic soundscapes, orchestral moods, and foley cues will appear after audio synthesis.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

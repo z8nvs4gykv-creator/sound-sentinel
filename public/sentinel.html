@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sound Sentinel — Distributed Onset Acoustic Guard</title>
+  <link rel="stylesheet" href="sentinel.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="brand-container">
+      <div class="status-dot" id="statusDot"></div>
+      <div>
+        <h1 class="title">Sound Sentinel</h1>
+        <div style="font-size: 11px; color: var(--text-muted);">Distributed Acoustic Guard</div>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <div class="mode-badge" id="systemStateBadge">MONITOR READY</div>
+      <a href="index.html" class="nav-link">🎬 Cinema Studio</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- Spectrum & Node Monitor Card -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Node 01: Stage Perimeter (Live DSP)</span>
+          <span class="metric-large" id="liveDbDisplay">-80 dB</span>
+        </div>
+
+        <canvas id="spectrumCanvas"></canvas>
+
+        <div class="controls-group">
+          <div class="slider-box">
+            <div class="slider-header">
+              <span>Threshold Sensitivity</span>
+              <span id="thresholdVal">-30 dB</span>
+            </div>
+            <input type="range" id="thresholdSlider" min="-60" max="-5" value="-30" step="1" />
+          </div>
+
+          <div class="button-row">
+            <button id="toggleNodeBtn" class="btn-green">Activate Node</button>
+            <button id="calibrateBtn" class="btn-dark" disabled>Calibrate Room Tone</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diagnostics & Network Mesh -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Acoustic Diagnostics & Mesh</span>
+          <button id="pairNodeBtn" class="btn-blue" style="max-width: 110px; padding: 6px 10px;">+ Pair Node</button>
+        </div>
+
+        <div class="metric-list">
+          <div class="metric-item">
+            <span>Node Operating Role:</span>
+            <span class="metric-val" id="roleVal">SENSOR_PERIMETER</span>
+          </div>
+          <div class="metric-item">
+            <span>Noise Baseline Floor:</span>
+            <span class="metric-val" id="floorVal">Uncalibrated</span>
+          </div>
+          <div class="metric-item">
+            <span>Peak Acoustic Intrusion:</span>
+            <span class="metric-val" id="peakVal">-80 dB</span>
+          </div>
+          <div class="metric-item">
+            <span>Active Breach Incidents:</span>
+            <span class="metric-val" id="breachCountVal" style="color: var(--accent-green);">0</span>
+          </div>
+          <div class="metric-item">
+            <span>Mesh Connected Peers:</span>
+            <span class="metric-val" id="peerCountVal">0 Peers</span>
+          </div>
+        </div>
+
+        <div class="button-row" style="margin-top: 6px;">
+          <button id="resetCountersBtn" class="btn-dark">Reset Counters</button>
+          <button id="exportCsvBtn" class="btn-dark">Export CSV Audit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Acoustic Audit Log -->
+    <div class="card" style="flex: 1;">
+      <div class="card-header">
+        <span class="card-title">Real-Time Acoustic Event Audit Trail</span>
+      </div>
+      <div class="log-box" id="auditLogBox">
+        <div class="log-line">
+          <span class="log-time">[00:00:00]</span>
+          <span class="log-info">Sound Sentinel initialized. Awaiting node activation...</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- QR Pairing Modal -->
+  <div class="modal" id="pairingModal">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 14px; text-transform: uppercase;">P2P QR Signaling Pair</h3>
+        <button id="closeModalBtn" class="btn-dark" style="max-width: 40px; padding: 4px;">✕</button>
+      </div>
+
+      <p style="font-size: 11px; color: var(--text-muted);">
+        Scan this compressed SDP pairing code on another perimeter phone or paste answer token below to establish zero-cloud WebRTC connection.
+      </p>
+
+      <div class="qr-box" id="qrOutputBox">Generating SDP Offer...</div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px;">
+        <input type="text" id="answerInput" placeholder="Paste Remote Answer Signal Code..." style="padding: 8px; background: #000; border: 1px solid var(--border-color); color: #fff; border-radius: 4px; font-family: var(--font-mono); font-size: 11px;" />
+        <button id="submitAnswerBtn" class="btn-green">Connect Peer</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sentinel.js"></script>
+</body>
+</html>
