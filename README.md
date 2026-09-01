@@ -133,13 +133,13 @@ Edit your `.env` file:
 ```env
 LLM_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key_here
-GEMINI_MODEL=gemini-1.5-flash
+GEMINI_MODEL=gemini-3.7-flash
 ```
 
 #### Option B: Google Cloud Vertex AI
 ```env
 LLM_PROVIDER=vertex
-GEMINI_MODEL=gemini-1.5-flash
+GEMINI_MODEL=gemini-3.7-flash
 VERTEX_PROJECT_ID=your_gcp_project_id
 VERTEX_LOCATION=us-central1
 VERTEX_ACCESS_TOKEN=your_oauth_or_service_account_token

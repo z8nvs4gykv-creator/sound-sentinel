@@ -3,7 +3,7 @@ import { BaseLLMProvider } from './BaseLLMProvider.js';
 export class GeminiProvider extends BaseLLMProvider {
   constructor({
     apiKey = '',
-    model = 'gemini-1.5-flash',
+    model = 'gemini-3.7-flash',
     isVertex = false,
     vertexProjectId = '',
     vertexLocation = 'us-central1',
