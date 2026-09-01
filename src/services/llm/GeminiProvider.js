@@ -64,17 +64,32 @@ export class GeminiProvider extends BaseLLMProvider {
       };
     }
 
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(requestBody),
-    });
+    let response;
+    let attempt = 0;
+    const maxRetries = 3;
+    const delays = [2000, 4000, 8000];
 
-    if (!response.ok) {
-      const errText = await response.text();
-      throw new Error(
-        `Gemini/Vertex AI error [${response.status}]: ${errText}`
-      );
+    while (attempt <= maxRetries) {
+      response = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(requestBody),
+      });
+
+      if (response.ok) {
+        break;
+      }
+
+      if ((response.status === 503 || response.status === 429) && attempt < maxRetries) {
+        console.warn(`[GeminiProvider] Received ${response.status} from API. Retrying in ${delays[attempt] / 1000}s... (Attempt ${attempt + 1}/${maxRetries})`);
+        await new Promise((resolve) => setTimeout(resolve, delays[attempt]));
+        attempt++;
+      } else {
+        const errText = await response.text();
+        throw new Error(
+          `Gemini/Vertex AI error [${response.status}]: ${errText}`
+        );
+      }
     }
 
     const data = await response.json();
