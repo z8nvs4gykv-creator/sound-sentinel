@@ -8,7 +8,11 @@ export class CriticAgent extends BaseAgent {
     super({ ...config, ...options });
   }
 
-  async auditScene({ scene, directorVision, fullProjectOverview }) {
+  async auditScene({ scene, directorVision, fullProjectOverview, continuityViolations = [] }) {
+    const continuityNotes = continuityViolations.length > 0 
+      ? `\nCONTINUITY VIOLATIONS DETECTED:\n${continuityViolations.map(v => `- ${v}`).join('\n')}\nAddress these continuity errors in your critique.`
+      : '';
+
     const prompt = `Critique and audit Scene #${scene.sceneNumber} (${scene.slugline}):
 Script:
 "${scene.script || scene.summary || ''}"
@@ -19,7 +23,7 @@ ${JSON.stringify(scene.cinematography, null, 2)}
 Sound Design:
 ${JSON.stringify(scene.soundDesign, null, 2)}
 
-Director Vision Goal: "${directorVision?.tone}" / "${directorVision?.directorStatement}"
+Director Vision Goal: "${directorVision?.tone}" / "${directorVision?.directorStatement}"${continuityNotes}
 
 Return a JSON object:
 {
@@ -37,6 +41,7 @@ Return a JSON object:
         sceneNumber: scene.sceneNumber,
         directorVision,
         fullProjectOverview,
+        continuityViolations
       },
     });
   }

@@ -4,6 +4,7 @@ import { messageBus } from './MessageBus.js';
 import { memoryStore } from './MemoryStore.js';
 import { Scene } from '../models/Scene.js';
 import { logger } from '../utils/logger.js';
+import continuityService from '../services/continuityService.js';
 
 export class WorkflowEngine {
   constructor() {
@@ -116,12 +117,20 @@ export class WorkflowEngine {
       scene.updateSoundDesign(soundResult);
       project.addLog(soundLog);
 
+      // Evaluate Continuity
+      const charStates = scriptResult.characterStates || [];
+      const propStates = scriptResult.propStates || [];
+      const setStates = scriptResult.setStates || [];
+      const continuityEval = continuityService.evaluateContinuity(scene.sceneNumber, charStates, propStates, setStates);
+      continuityService.recordState(scene.sceneNumber, charStates, propStates, setStates);
+
       // 2.4 Critic reviews scene
       messageBus.emitAgentActivity(project.id, critic.id, 'AUDITING_SCENE', { sceneNumber: scene.sceneNumber });
       const { result: criticResult, log: criticLog } = await critic.auditScene({
         scene,
         directorVision: project.directorVision,
         fullProjectOverview: project.logline,
+        continuityViolations: continuityEval.violations,
       });
       scene.addCritique(criticResult);
       project.addLog(criticLog);
@@ -168,6 +177,7 @@ export class WorkflowEngine {
           directorVision: project.directorVision,
         });
         scene.updateScript(scriptResult.script);
+        scene._scriptResult = scriptResult;
         project.addLog(scriptLog);
         return scene;
       })
@@ -187,11 +197,19 @@ export class WorkflowEngine {
         scene.updateSoundDesign(soundTask.result);
         project.addLog(soundTask.log);
 
+        // Evaluate Continuity
+        const charStates = scene._scriptResult?.characterStates || [];
+        const propStates = scene._scriptResult?.propStates || [];
+        const setStates = scene._scriptResult?.setStates || [];
+        const continuityEval = continuityService.evaluateContinuity(scene.sceneNumber, charStates, propStates, setStates);
+        continuityService.recordState(scene.sceneNumber, charStates, propStates, setStates);
+
         // Audit phase
         const { result: criticResult, log: criticLog } = await critic.auditScene({
           scene,
           directorVision: project.directorVision,
           fullProjectOverview: project.logline,
+          continuityViolations: continuityEval.violations,
         });
         scene.addCritique(criticResult);
         project.addLog(criticLog);

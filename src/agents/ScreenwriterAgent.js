@@ -21,7 +21,35 @@ Return a JSON object with this structure:
 {
   "script": "Standard screenplay format with slugline, scene description, dialogue, parentheticals, and action lines",
   "characters": ["character list"],
-  "estimatedDurationSeconds": number
+  "estimatedDurationSeconds": number,
+  "characterStates": [
+    {
+      "characterId": "string",
+      "sceneNumber": number,
+      "costume": "string",
+      "wounds": ["string"],
+      "physicalState": "string",
+      "heldProps": ["string (propIds)"]
+    }
+  ],
+  "propStates": [
+    {
+      "propId": "string",
+      "name": "string",
+      "sceneNumber": number,
+      "condition": "string",
+      "location": "string"
+    }
+  ],
+  "setStates": [
+    {
+      "setId": "string",
+      "sceneNumber": number,
+      "damagedObjects": ["string"],
+      "isLocked": boolean,
+      "lightingCondition": "string"
+    }
+  ]
 }`;
 
     return this.executeTask({
