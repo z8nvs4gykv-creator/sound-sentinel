@@ -31,5 +31,7 @@
     "example": "examples",
     "test": "tests"
   },
-  "devDependencies": {}
+  "bin": {
+    "ledger-sync": "bin/ledger-sync.js"
+  }
 }

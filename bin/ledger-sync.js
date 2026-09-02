@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { agentRegistry } from '../src/agents/agentRegistry.js';
 import { AGENT_ROLES } from '../src/utils/constants.js';
 import continuityService from '../src/services/continuityService.js';
