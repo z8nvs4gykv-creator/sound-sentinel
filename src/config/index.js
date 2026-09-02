@@ -8,7 +8,7 @@ export const config = {
   llm: {
     provider: process.env.LLM_PROVIDER || 'mock', // 'gemini' | 'vertex' | 'mock'
     geminiApiKey: process.env.GEMINI_API_KEY || '',
-    geminiModel: process.env.GEMINI_MODEL || 'gemini-3.7-flash',
+    geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
     // Vertex AI specifics
     vertexProjectId: process.env.VERTEX_PROJECT_ID || '',
     vertexLocation: process.env.VERTEX_LOCATION || 'us-central1',
